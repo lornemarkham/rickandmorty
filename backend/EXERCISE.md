@@ -17,6 +17,14 @@ You should see: `Rick & Morty API running on http://localhost:3001`
 
 ---
 
+## Testing the API
+
+A Postman collection is included at `rickmorty.postman_collection.json` — import it into Postman to get pre-built requests for every endpoint.
+
+Alternatively, use the curl commands throughout this document.
+
+---
+
 ## The API
 
 The server exposes three endpoints for a `characters` resource backed by a local SQLite database:
@@ -26,6 +34,22 @@ The server exposes three endpoints for a `characters` resource backed by a local
 | GET    | `/characters`      | Returns an array of all characters                  |
 | GET    | `/characters/:id`  | Returns a single character object, or `404` if not found |
 | POST   | `/characters`      | Accepts `{ name, status, species, origin }` JSON body, creates and returns the new character |
+
+```bash
+# Get all characters
+curl http://localhost:3001/characters
+
+# Get a single character
+curl http://localhost:3001/characters/1
+
+# Get a character that doesn't exist (expect 404)
+curl http://localhost:3001/characters/999
+
+# Create a character
+curl -X POST http://localhost:3001/characters \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Evil Morty","status":"Alive","species":"Human","origin":"unknown"}'
+```
 
 ---
 
@@ -41,14 +65,25 @@ The starter code has **3 bugs**. Find and fix all of them.
 Try making a `POST /characters` request with a valid JSON body. What does `req.body` contain?
 Check how Express middleware is registered in `src/server.js`.
 
+```bash
+curl -X POST http://localhost:3001/characters \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Evil Morty","status":"Alive","species":"Human","origin":"unknown"}'
+```
+
 </details>
 
 <details>
 <summary>Hint for Bug 2</summary>
 
 Try `GET /characters/1`. Does the response look like a single character object or something else?
-What happens when you request an ID that doesn't exist, e.g. `GET /characters/999`?
+What happens when you request an ID that doesn't exist?
 Look at how `better-sqlite3` statements are executed in `src/routes/characters.js`.
+
+```bash
+curl http://localhost:3001/characters/1
+curl http://localhost:3001/characters/999
+```
 
 </details>
 
@@ -57,6 +92,12 @@ Look at how `better-sqlite3` statements are executed in `src/routes/characters.j
 
 Try `POST /characters` with a valid body after fixing Bug 1. You should get a runtime error.
 Read the error message carefully, then look at the `INSERT` statement in `src/routes/characters.js`.
+
+```bash
+curl -X POST http://localhost:3001/characters \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Evil Morty","status":"Alive","species":"Human","origin":"unknown"}'
+```
 
 </details>
 
@@ -76,12 +117,23 @@ Extend `GET /characters` to support optional query parameters for filtering:
 - Return an empty array `[]` when no characters match (not a `404`)
 - The existing routes must continue to work correctly
 
-**Example requests to verify your implementation:**
-```
-GET /characters?name=rick          → characters whose name includes "rick" (case-insensitive)
-GET /characters?status=Dead        → characters with status "Dead"
-GET /characters?name=alien&status=Alive → combined filter
-GET /characters                    → all characters (unchanged)
+**Verify your implementation with these requests:**
+
+```bash
+# Partial name match (case-insensitive)
+curl "http://localhost:3001/characters?name=rick"
+
+# Exact status match
+curl "http://localhost:3001/characters?status=Dead"
+
+# Combined filters
+curl "http://localhost:3001/characters?name=alien&status=Alive"
+
+# No matches — should return []
+curl "http://localhost:3001/characters?name=zzznotacharacter"
+
+# No params — should still return all characters
+curl http://localhost:3001/characters
 ```
 
 ---
