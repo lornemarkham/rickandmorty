@@ -63,7 +63,7 @@ The starter code has **3 bugs**. Find and fix all of them.
 <summary>Hint for Bug 1</summary>
 
 Try making a `POST /characters` request with a valid JSON body. What does `req.body` contain?
-Check how Express middleware is registered in `src/server.js`.
+Check which Express middleware is registered in `src/server.js` and what it is designed to parse.
 
 ```bash
 curl -X POST http://localhost:3001/characters \
