@@ -127,7 +127,7 @@ curl "http://localhost:3001/characters?name=rick"
 curl "http://localhost:3001/characters?status=Dead"
 
 # Combined filters
-curl "http://localhost:3001/characters?name=alien&status=Alive"
+curl "http://localhost:3001/characters?name=morty&status=Alive"
 
 # No matches — should return []
 curl "http://localhost:3001/characters?name=zzznotacharacter"

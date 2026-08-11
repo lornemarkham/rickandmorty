@@ -160,13 +160,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/characters?name=alien&status=Alive",
+              "raw": "{{baseUrl}}/characters?name=morty&status=Alive",
               "host": ["{{baseUrl}}"],
               "path": ["characters"],
               "query": [
                 {
                   "key": "name",
-                  "value": "alien",
+                  "value": "morty",
                   "description": "Case-insensitive partial match on name"
                 },
                 {
@@ -176,7 +176,7 @@
                 }
               ]
             },
-            "description": "Returns characters whose name contains 'alien' AND have status 'Alive'."
+            "description": "Returns characters whose name contains 'morty' AND have status 'Alive' — matches Morty Smith and Antenna Morty."
           }
         },
         {
