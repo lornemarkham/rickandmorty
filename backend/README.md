@@ -44,16 +44,6 @@ backend/
 └── package.json
 ```
 
-## Interviewer notes
+## Exercise
 
-See `EXERCISE.md` for the candidate-facing instructions.
-
-The three intentional bugs are:
-
-| # | Location | Bug |
-|---|----------|-----|
-| 1 | `src/server.js` line 9 | `express.json` not invoked — missing `()` |
-| 2 | `src/routes/characters.js` GET `/:id` | `.all()` used instead of `.get()`; no 404 when row is missing |
-| 3 | `src/routes/characters.js` POST | INSERT has 3 columns but 4 `?` placeholders (missing `origin` in column list) |
-
-The feature to implement (Part 2) is query-param filtering on `GET /characters`.
+See `EXERCISE.md` for instructions.
