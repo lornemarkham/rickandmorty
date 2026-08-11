@@ -17,6 +17,20 @@ You should see: `Rick & Morty API running on http://localhost:3001`
 
 ---
 
+## Running the tests
+
+A test suite is provided in `tests/characters.test.js`. Run it with:
+
+```bash
+npm test
+```
+
+The tests are your guide — **start with `npm test` and work through the failures one describe block at a time.** Each block maps directly to a part of the exercise.
+
+Your goal is **11 passing tests**.
+
+---
+
 ## Testing the API
 
 A Postman collection is included at `rickmorty.postman_collection.json` — import it into Postman to get pre-built requests for every endpoint.
