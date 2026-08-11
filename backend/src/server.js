@@ -4,8 +4,6 @@ const charactersRouter = require('./routes/characters');
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-// BUG #1: express.urlencoded() parses form data, not JSON.
-// This means JSON request bodies are never parsed, so req.body is always undefined.
 app.use(express.urlencoded({ extended: true }));
 
 app.use('/characters', charactersRouter);
