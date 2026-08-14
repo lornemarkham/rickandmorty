@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Rick & Morty Backend Exercise",
+    "_postman_id": "rm-backend-exercise-v1",
+    "description": "Collection for testing the Rick & Morty backend exercise API running on http://localhost:3001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Characters",
+      "item": [
+        {
+          "name": "Get all characters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/characters",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters"]
+            },
+            "description": "Returns an array of all characters in the database."
+          }
+        },
+        {
+          "name": "Get character by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/characters/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters", "1"]
+            },
+            "description": "Returns a single character object. Should return 404 if the ID does not exist."
+          }
+        },
+        {
+          "name": "Get character by ID — not found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/characters/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters", "999"]
+            },
+            "description": "Should return a 404 response when the character ID does not exist."
+          }
+        },
+        {
+          "name": "Create a character",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Evil Morty\",\n  \"status\": \"Alive\",\n  \"species\": \"Human\",\n  \"origin\": \"unknown\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/characters",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters"]
+            },
+            "description": "Creates a new character. Requires name, status, species, and origin in the request body."
+          }
+        },
+        {
+          "name": "Create a character — missing fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Incomplete Character\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/characters",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters"]
+            },
+            "description": "Should return a 400 error when required fields are missing."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtering (Part 2)",
+      "item": [
+        {
+          "name": "Filter by name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/characters?name=rick",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "rick",
+                  "description": "Case-insensitive partial match on name"
+                }
+              ]
+            },
+            "description": "Returns characters whose name contains 'rick' (case-insensitive)."
+          }
+        },
+        {
+          "name": "Filter by status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/characters?status=Alive",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Alive",
+                  "description": "Exact match on status"
+                }
+              ]
+            },
+            "description": "Returns characters with status 'Alive'."
+          }
+        },
+        {
+          "name": "Filter by name and status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/characters?name=morty&status=Alive",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "morty",
+                  "description": "Case-insensitive partial match on name"
+                },
+                {
+                  "key": "status",
+                  "value": "Alive",
+                  "description": "Exact match on status"
+                }
+              ]
+            },
+            "description": "Returns characters whose name contains 'morty' AND have status 'Alive' — matches Morty Smith and Antenna Morty."
+          }
+        },
+        {
+          "name": "Filter — no matches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/characters?name=zzznotacharacter",
+              "host": ["{{baseUrl}}"],
+              "path": ["characters"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "zzznotacharacter"
+                }
+              ]
+            },
+            "description": "Should return an empty array [] when no characters match."
+          }
+        }
+      ]
+    }
+  ]
+}
